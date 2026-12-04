@@ -17,12 +17,14 @@ export function requireAuth(req: AuthRequest, res: Response, next: NextFunction)
     (req.query.key as string) ||
     req.body?.key
 
-  if (!key) {
+    if (!key) {
+    req.log?.warn({ path: req.originalUrl.split('?')[0] }, 'auth failed: missing session key')
     return res.status(401).json({ error: 'Missing session key' })
   }
 
   const session = getSession(key)
   if (!session) {
+    req.log?.warn({ path: req.originalUrl.split('?')[0] }, 'auth failed: invalid or expired session')
     return res.status(401).json({ error: 'Invalid or expired session' })
   }
 

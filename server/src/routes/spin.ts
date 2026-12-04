@@ -11,11 +11,16 @@ spinRouter.post('/', requireAuth, (req: AuthRequest, res) => {
   const session = req.session!
   const bet = Number(req.body?.bet)
 
-  if (!BETS.includes(bet as any)) {
+    if (!BETS.includes(bet as any)) {
+    req.log?.warn({ userId: session.userId, bet }, 'spin rejected: invalid bet')
     return res.status(400).json({ error: 'Invalid bet' })
   }
 
   if (session.balance < bet) {
+    req.log?.warn(
+      { userId: session.userId, bet, balance: session.balance },
+      'spin rejected: insufficient balance',
+    )
     return res.status(400).json({ error: 'Insufficient balance' })
   }
 
@@ -42,6 +47,11 @@ spinRouter.post('/', requireAuth, (req: AuthRequest, res) => {
       reel_position: result.reel_position,
     },
   })
+
+  req.log?.info(
+    { userId: session.userId, bet, win: result.totalWin, balance },
+    'spin completed',
+  )
 
   res.json({
     cmd: 'spin',

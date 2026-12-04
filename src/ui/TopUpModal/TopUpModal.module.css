@@ -1,0 +1,106 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 280px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.label {
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+.input {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #444;
+  background: #111;
+  color: #fff;
+  padding: 0 12px;
+  font-size: 16px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #ffd54f;
+}
+
+.inputInvalid {
+  border-color: #e53935;
+  box-shadow: 0 0 0 1px #e53935;
+}
+
+.input:disabled {
+  opacity: 0.6;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.presets {
+  display: flex;
+  gap: 8px;
+}
+
+.preset {
+  flex: 1;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #555;
+  background: #2a2a2a;
+  color: #ffd54f;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.preset:hover:not(:disabled) {
+  border-color: #ffd54f;
+}
+
+.preset:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pending {
+  margin: 0;
+  text-align: center;
+  color: #ffd54f;
+  font-size: 14px;
+}
+
+.error {
+  margin: 0;
+  text-align: center;
+  color: #ff8a80;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions > * {
+  flex: 1;
+}
+
+.disclaimer {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #fff;
+  opacity: 0.55;
+}
