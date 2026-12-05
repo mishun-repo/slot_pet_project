@@ -14,6 +14,8 @@
     "test": "playwright test",
     "test:api": "playwright test --project=api",
     "test:e2e": "playwright test --project=e2e-chromium",
+    "test:kan7": "playwright test --grep @kan-7",
+    "test:typecheck": "tsc --noEmit -p tests/tsconfig.json",
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report"
   },

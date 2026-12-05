@@ -36,6 +36,10 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 #playwright artifacts
 .test-results
+test-results/
+playwright-report/
+blob-report/
+/.playwright/
 
 # Runtime data
 pids

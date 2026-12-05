@@ -38,11 +38,25 @@ export default defineConfig({
     },
   ],
 
-  // Optional: auto-start Vite. Server on :3001 still start manually
-  // (API + user persistence live there).
-  // webServer: {
-  //   command: 'npm run dev',
-  //   url: 'http://localhost:5173',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+  // Auto-start both the API server (:3001) and the Vite client (:5173) so the
+  // suite is self-contained in CI. Existing dev servers are reused locally.
+  webServer: [
+    {
+      command: 'npm run dev:server',
+      url: 'http://localhost:3001/health',
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+      env: {
+        // Fail-closed test seeding endpoint: required by tests/support/api.ts
+        ENABLE_TEST_SEED: 'true',
+      },
+    },
+    {
+      command: 'npm run dev:client',
+      url: 'http://localhost:5173',
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
 })
+
